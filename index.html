@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TS Tech website</title>
+<meta name="claude:search" content="Company website for TS Tech, an IT firm from Pakistan that builds AI automations, Meta integrations, performance marketing systems and custom software. A single scrolling landing page with a tabbed product showcase (WhatsApp bot, team inbox, AI agent, automation and Meta lead sync sample screens), services, sectors, a padel club booking demo link, process and contact. Black futuristic control-room theme with an original robot in the hero, lit in cyan and violet light.">
+<meta name="description" content="TS Tech is a homegrown IT firm from Pakistan building AI automations, Meta integrations, performance marketing and custom software for clients worldwide.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Concept: control room at night. True black, holographic cyan/violet light, one original robot as the hero piece. Single dark theme by choice. */
+:root{--void:#04050a;--panel:#0a0d16;--edge:#1a2133;--text:#e9eefb;--dim:#8a94ad;--cyan:#5cf0ff;--violet:#8b6cff;--amber:#ffb84a;--holo:linear-gradient(100deg,var(--cyan),var(--violet));
+  --display:"Chakra Petch","Segoe UI",Arial,sans-serif;--body:Manrope,"Segoe UI",system-ui,-apple-system,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:#04050a}
+body{background:radial-gradient(1100px 720px at 82% -6%,rgba(139,108,255,.34),transparent 62%),radial-gradient(900px 640px at 0% 4%,rgba(92,240,255,.2),transparent 60%),linear-gradient(180deg,#0b1230 0,#070b1c 900px,#060916 100%) #060916;color:var(--text);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px;position:relative}
+.label{display:inline-block;font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:8px;font-weight:600;font-size:.97rem;text-decoration:none;border:1px solid rgba(92,240,255,.45);color:var(--text);transition:transform .15s,box-shadow .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--cyan);box-shadow:0 0 0 1px rgba(92,240,255,.25),0 0 24px rgba(92,240,255,.25)}
+.btn.holo{background:var(--holo);border-color:transparent;color:#04050a}
+.btn.holo:hover{box-shadow:0 0 28px rgba(92,240,255,.35),0 0 48px rgba(139,108,255,.25)}
+section{padding:96px 0;position:relative}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+@media (max-width:600px){.wrap{padding:0 18px}section{padding:72px 0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<style>
+nav{position:sticky;top:0;z-index:20;background:rgba(4,5,10,.75);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--edge)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:66px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-weight:700;font-size:1.35rem;letter-spacing:-.01em}
+.brand svg{width:34px;height:34px;flex:none}
+.brand em{font-style:normal;color:var(--cyan)}
+.links{display:flex;gap:26px;font-size:.94rem}
+.links a{text-decoration:none;color:var(--dim);transition:color .15s}
+.links a:hover{color:var(--cyan)}
+nav .btn{padding:8px 15px;font-size:.88rem}
+@media (max-width:820px){.links{display:none}}
+</style>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="TS Tech home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lgNav" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#5cf0ff"/><stop offset="1" stop-color="#8b6cff"/></linearGradient></defs><rect x=".75" y=".75" width="62.5" height="62.5" rx="14" fill="#0a0d16" stroke="url(#lgNav)" stroke-width="1.5"/><path d="M13 21h20M23 21v25" stroke="url(#lgNav)" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M50 21C46 16 36 17 36 24c0 8 15 5 15 14 0 8-12 9-16 4" stroke="url(#lgNav)" stroke-width="6" stroke-linecap="round" fill="none"/><circle cx="50" cy="21" r="5.5" fill="#5cf0ff"/></svg>
+      <span>ts<em>tech</em></span>
+    </a>
+    <div class="links">
+      <a href="#showcase">Showcase</a><a href="#services">Services</a><a href="#meta">Meta</a><a href="#sectors">Sectors</a><a href="#demo">Demo</a><a href="#process">Process</a>
+    </div>
+    <a class="btn holo" href="#contact">Start a project</a>
+  </div>
+</nav>
+
+<style>
+.hero{padding:72px 0 88px;overflow:hidden;position:relative}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(520px 420px at 74% 42%,rgba(92,240,255,.26),transparent 70%),radial-gradient(620px 460px at 88% 70%,rgba(139,108,255,.3),transparent 70%),radial-gradient(700px 380px at 20% 100%,rgba(63,110,255,.2),transparent 70%)}
+.hero::after{content:"";position:absolute;left:-50%;right:-50%;bottom:-40px;height:340px;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(rgba(92,240,255,.3) 1px,transparent 1px),linear-gradient(90deg,rgba(92,240,255,.3) 1px,transparent 1px);background-size:56px 56px;
+  transform:perspective(420px) rotateX(62deg);transform-origin:50% 100%;
+  -webkit-mask-image:linear-gradient(to top,transparent 0%,#000 35%,transparent 95%);mask-image:linear-gradient(to top,transparent 0%,#000 35%,transparent 95%)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero .label{color:var(--cyan)}
+.hero h1{font-size:clamp(2.5rem,5.8vw,4.8rem);margin:18px 0 22px}
+.hero h1 span{background:var(--holo);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 40px rgba(92,240,255,.18)}
+.hero p{font-size:1.13rem;color:var(--dim);max-width:33em}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.stage{position:relative;min-width:0}
+.bot{position:relative;max-width:440px;margin:0 auto}
+.bot::before{content:"";position:absolute;inset:-6% -10% 10%;z-index:-1;background:radial-gradient(circle at 50% 38%,rgba(92,240,255,.22),transparent 55%),radial-gradient(circle at 62% 55%,rgba(139,108,255,.22),transparent 60%);filter:blur(10px)}
+.bot svg{display:block;width:100%;height:auto}
+.ring{transform-box:view-box;transform-origin:200px 168px;animation:spin 40s linear infinite}
+.blink{transform-box:fill-box;transform-origin:50% 50%;animation:blink 5.2s infinite}
+.tip{animation:pulse 1.8s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}95.5%{transform:scaleY(.08)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.callout{position:absolute;font-family:var(--mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);white-space:nowrap;padding:3px 7px;border:1px solid rgba(92,240,255,.3);border-radius:3px;background:rgba(4,5,10,.6)}
+.callout.c1{top:16%;left:-2%}.callout.c2{top:6%;right:0}.callout.c3{top:44%;right:-4%;color:var(--amber);border-color:rgba(255,184,74,.35)}
+.run{position:relative;margin:-58px auto 0;max-width:470px;background:rgba(10,13,22,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--edge);border-radius:12px;padding:20px 20px 16px;font-family:var(--mono);font-size:.78rem;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.run::before{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:1px;background:var(--holo);border-radius:12px 12px 0 0}
+.run header{display:flex;justify-content:space-between;gap:10px;color:var(--dim);padding-bottom:12px;border-bottom:1px solid var(--edge);margin-bottom:6px;flex-wrap:wrap}
+.run header span:first-child{color:var(--cyan)}
+.run ol{list-style:none}
+.run li{display:grid;grid-template-columns:62px 1fr;gap:12px;padding:9px 8px 9px 10px;border-radius:4px;border-left:2px solid transparent;border-bottom:1px dashed var(--edge);transition:background .3s,border-color .3s}
+.run li time{color:var(--dim);font-variant-numeric:tabular-nums}
+.run li b{display:block;font-weight:500;color:var(--text)}
+.run li small{font-size:.72rem;color:var(--dim)}
+.run li.live{background:rgba(92,240,255,.07);border-left-color:var(--cyan)}
+.run li.live b::after{content:" ●";color:var(--amber)}
+.run footer{display:flex;justify-content:space-between;gap:10px;padding-top:12px;color:var(--amber);flex-wrap:wrap}
+@media (max-width:900px){.hero{padding-top:48px}.hero .wrap{grid-template-columns:1fr;gap:40px}}
+@media (max-width:520px){.run{margin-top:-40px;padding:16px 12px 14px;font-size:.72rem}.run li{grid-template-columns:60px 1fr;gap:8px;padding-left:8px}.callout{font-size:.56rem}.callout.c1{left:0}.callout.c3{right:0}}
+</style>
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="label">IT firm · Built in Pakistan · Working worldwide</span>
+      <h1>We wire your business together, then let it <span>run itself.</span></h1>
+      <p>TS Tech builds AI automations, Meta integrations, performance marketing systems and custom software. Your tools talk to each other, and the repetitive work gets done without anyone touching it.</p>
+      <div class="cta">
+        <a class="btn holo" href="#contact">Book a free consultation</a>
+        <a class="btn" href="#demo">Try our live demo</a>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="bot">
+        <svg id="robot" viewBox="0 0 400 420" role="img" aria-label="TS Tech robot assistant">
+          <defs>
+            <linearGradient id="rbShell" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2438"/><stop offset="1" stop-color="#0b0f1a"/></linearGradient>
+            <linearGradient id="rbEdge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5cf0ff"/><stop offset="1" stop-color="#8b6cff"/></linearGradient>
+            <linearGradient id="rbVisor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05070d"/><stop offset="1" stop-color="#0d1222"/></linearGradient>
+            <radialGradient id="rbEye"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#5cf0ff"/><stop offset="1" stop-color="#5cf0ff" stop-opacity="0"/></radialGradient>
+            <clipPath id="rbVisorClip"><rect x="130" y="134" width="140" height="62" rx="28"/></clipPath>
+          </defs>
+          <!-- HUD ring -->
+          <g class="ring" aria-hidden="true">
+            <circle cx="200" cy="168" r="138" fill="none" stroke="#5cf0ff" stroke-opacity=".35" stroke-width="1" stroke-dasharray="2 9 28 9"/>
+          </g>
+          <circle cx="200" cy="168" r="152" fill="none" stroke="#8b6cff" stroke-opacity=".18" stroke-width="1"/>
+          <!-- shoulders -->
+          <path d="M40 420 L58 344 Q66 318 96 312 L160 304 L240 304 L304 312 Q334 318 342 344 L360 420 Z" fill="url(#rbShell)" stroke="#2a3550" stroke-width="1.5"/>
+          <path d="M96 312 L120 420 M304 312 L280 420" stroke="#2a3550" stroke-width="1.2"/>
+          <path d="M150 330 h100" stroke="#5cf0ff" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/>
+          <rect x="176" y="346" width="48" height="6" rx="3" fill="#8b6cff" fill-opacity=".55"/>
+          <!-- neck -->
+          <rect x="172" y="248" width="56" height="16" rx="5" fill="#141a2a" stroke="#2a3550"/>
+          <rect x="164" y="266" width="72" height="16" rx="5" fill="#121827" stroke="#2a3550"/>
+          <rect x="156" y="284" width="88" height="20" rx="6" fill="#10151f" stroke="#2a3550"/>
+          <!-- ears -->
+          <rect x="94" y="140" width="22" height="58" rx="8" fill="#121827" stroke="#2a3550" stroke-width="1.5"/>
+          <rect x="284" y="140" width="22" height="58" rx="8" fill="#121827" stroke="#2a3550" stroke-width="1.5"/>
+          <path d="M101 156 v26 M299 156 v26" stroke="#5cf0ff" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/>
+          <!-- antenna -->
+          <path d="M226 92 V66" stroke="#2a3550" stroke-width="4" stroke-linecap="round"/>
+          <rect x="219" y="84" width="14" height="10" rx="3" fill="#1c2438"/>
+          <circle cx="226" cy="60" r="10" fill="#ffb84a" fill-opacity=".18" class="tip"/>
+          <circle cx="226" cy="60" r="5" fill="#ffb84a" class="tip"/>
+          <!-- head -->
+          <rect x="112" y="92" width="176" height="152" rx="34" fill="url(#rbShell)" stroke="url(#rbEdge)" stroke-opacity=".7" stroke-width="1.5"/>
+          <path d="M132 112 Q200 100 268 112" fill="none" stroke="#2f3b58" stroke-width="1.2"/>
+          <path d="M126 214 L146 232 H254 L274 214" fill="none" stroke="#2f3b58" stroke-width="1.2"/>
+          <path d="M200 92 V104 M140 92 l-8 14 M260 92 l8 14" stroke="#2f3b58" stroke-width="1.2"/>
+          <circle cx="160" cy="221" r="2" fill="#5cf0ff" fill-opacity=".6"/><circle cx="170" cy="221" r="2" fill="#5cf0ff" fill-opacity=".35"/>
+          <!-- visor -->
+          <rect x="126" y="130" width="148" height="70" rx="32" fill="#0a0d16" stroke="#2a3550" stroke-width="1.5"/>
+          <rect x="130" y="134" width="140" height="62" rx="28" fill="url(#rbVisor)"/>
+          <g clip-path="url(#rbVisorClip)">
+            <g id="eyes">
+              <g class="blink">
+                <circle cx="174" cy="165" r="20" fill="url(#rbEye)" opacity=".55"/>
+                <circle cx="226" cy="165" r="20" fill="url(#rbEye)" opacity=".55"/>
+                <circle cx="174" cy="165" r="9" fill="#5cf0ff"/>
+                <circle cx="226" cy="165" r="9" fill="#5cf0ff"/>
+                <circle cx="177" cy="162" r="2.6" fill="#ffffff"/>
+                <circle cx="229" cy="162" r="2.6" fill="#ffffff"/>
+              </g>
+            </g>
+            <path d="M138 142 Q200 132 262 142" fill="none" stroke="#ffffff" stroke-opacity=".08" stroke-width="5" stroke-linecap="round"/>
+          </g>
+        </svg>
+        <span class="callout c1" aria-hidden="true">Vision on</span>
+        <span class="callout c2" aria-hidden="true">Agent · online</span>
+        <span class="callout c3" aria-hidden="true">Latency 120 ms</span>
+      </div>
+      <div class="run" aria-label="Example automation run">
+        <header><span>automation.run</span><span>example · padel club</span></header>
+        <ol id="run">
+          <li><time>20:02:11</time><div><b>WhatsApp message received</b><small>"Is a court free at 8 tomorrow?"</small></div></li>
+          <li><time>20:02:12</time><div><b>AI agent checks availability</b><small>Court 2 is open, 8:00 to 9:00 PM</small></div></li>
+          <li><time>20:02:14</time><div><b>Booking created</b><small>Payment link sent in the same chat</small></div></li>
+          <li><time>20:02:41</time><div><b>Payment received</b><small>Invoice posted to accounts</small></div></li>
+          <li><time>20:02:42</time><div><b>CRM updated</b><small>Reminder scheduled for 7:00 PM</small></div></li>
+        </ol>
+        <footer><span>5 steps · 31 seconds</span><span>staff time: 0 min</span></footer>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+.chips{border-top:1px solid var(--edge);border-bottom:1px solid var(--edge);background:rgba(4,5,10,.6)}
+.chips .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 28px;padding-top:16px;padding-bottom:16px}
+.chips span{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;color:var(--dim);white-space:nowrap}
+.chips span::before{content:"";display:inline-block;width:5px;height:5px;margin-right:10px;vertical-align:middle;background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+@media (max-width:600px){.chips .wrap{justify-content:flex-start}}
+</style>
+<div class="chips" aria-label="Capabilities">
+  <div class="wrap"><span>AI AUTOMATION</span><span>META TECH PROVIDER</span><span>PERFORMANCE MARKETING</span><span>INTEGRATIONS</span><span>CUSTOM SOFTWARE</span></div>
+</div>
+
+<style>
+/* Showcase: calm product switcher. Pill tabs swap one large sample stage. */
+#showcase{--panel-lighter:#131a2a;padding-bottom:40px}
+.sc-head{margin-bottom:34px}
+.sc-head h2{font-size:clamp(2rem,4.4vw,3.3rem);margin:12px 0 12px}
+.sc-head p{color:var(--dim);max-width:34em}
+.sc-tabs{display:flex;gap:10px;overflow-x:auto;padding:6px;margin:0 -6px 22px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.sc-tabs::-webkit-scrollbar{display:none}
+.sc-tab{flex:none;font-family:var(--body);font-size:.9rem;font-weight:600;line-height:1;padding:11px 18px;border-radius:999px;border:1px solid var(--edge);background:rgba(10,13,22,.7);color:var(--dim);cursor:pointer;white-space:nowrap;transition:color .15s,border-color .15s,box-shadow .2s}
+.sc-tab:hover{color:var(--text);border-color:rgba(92,240,255,.45)}
+.sc-tab[aria-selected="true"]{background:var(--holo);color:#04050a;border-color:transparent;box-shadow:0 0 22px rgba(92,240,255,.22)}
+.sc-tab:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:999px}
+.sc-stage{position:relative;background:var(--panel);border:1px solid var(--edge);border-radius:14px;min-height:660px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.sc-stage::before{content:"";position:absolute;left:14px;right:14px;top:-1px;height:1px;background:var(--holo)}
+.sc-panel{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center;padding:44px;min-height:658px;border-radius:14px}
+.sc-panel[hidden]{display:none}
+.sc-panel:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px}
+.sc-copy h3{font-size:clamp(1.5rem,2.6vw,2rem);font-weight:600;margin-bottom:14px}
+.sc-copy p{color:var(--dim);margin-bottom:20px}
+.sc-copy ul{list-style:none;display:grid;gap:10px}
+.sc-copy li{position:relative;padding-left:20px;font-size:.95rem}
+.sc-copy li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;background:var(--cyan);box-shadow:0 0 8px rgba(92,240,255,.6)}
+.sc-mock{position:relative;min-width:0;background:var(--void);border:1px solid var(--edge);border-radius:12px;padding:18px;font-size:.88rem}
+.sc-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px;font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;color:var(--dim);text-transform:uppercase}
+.sc-tag{font-family:var(--mono);font-size:.64rem;letter-spacing:.14em;color:var(--cyan);border:1px solid rgba(92,240,255,.35);border-radius:3px;padding:2px 7px;white-space:nowrap}
+.sc-mono{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em}
+@keyframes scDot{0%,80%,100%{opacity:.35;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+@keyframes scSpin{to{transform:rotate(360deg)}}
+@keyframes scRun{0%{left:0}100%{left:calc(100% - 6px)}}
+@keyframes scRunY{0%{top:0}100%{top:calc(100% - 6px)}}
+
+/* 1 chat */
+.sc-phone{max-width:360px;margin:0 auto;border:1px solid var(--edge);border-radius:22px;background:#070911;overflow:hidden}
+.sc-phone header{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--edge);background:var(--panel)}
+.sc-phone header i{width:30px;height:30px;border-radius:50%;background:var(--holo);flex:none}
+.sc-phone header b{display:block;font-size:.88rem;font-weight:600}
+.sc-phone header small{display:block;font-size:.72rem;color:var(--cyan)}
+.sc-chat{display:flex;flex-direction:column;gap:10px;padding:16px 14px 18px}
+.sc-msg{max-width:84%;padding:9px 12px;border-radius:12px;font-size:.86rem;line-height:1.45}
+.sc-msg.bot{align-self:flex-start;background:var(--panel-lighter);border-left:2px solid var(--cyan);border-top-left-radius:4px}
+.sc-msg.me{align-self:flex-end;background:rgba(92,240,255,.12);border:1px solid rgba(92,240,255,.2);border-top-right-radius:4px}
+.sc-pay{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:5px 10px;border-radius:999px;border:1px solid rgba(92,240,255,.45);color:var(--cyan);font-family:var(--mono);font-size:.72rem}
+.sc-ok{margin-top:8px;padding:9px 10px;border-radius:8px;border:1px solid var(--edge);background:var(--void)}
+.sc-ok b{display:block;color:var(--cyan);font-size:.82rem;font-weight:600}
+.sc-ok span{color:var(--dim);font-size:.78rem}
+.sc-typing{display:flex;gap:5px;padding:12px 14px}
+.sc-typing span{width:6px;height:6px;border-radius:50%;background:var(--cyan);animation:scDot 1.2s infinite}
+.sc-typing span:nth-child(2){animation-delay:.15s}.sc-typing span:nth-child(3){animation-delay:.3s}
+
+/* 2 inbox */
+.sc-inbox{display:grid;grid-template-columns:1fr 1.15fr;border:1px solid var(--edge);border-radius:10px;overflow:hidden}
+.sc-list{border-right:1px solid var(--edge)}
+.sc-conv{display:grid;grid-template-columns:30px 1fr auto;gap:4px 10px;align-items:center;padding:11px 12px;border-bottom:1px solid var(--edge)}
+.sc-conv:last-child{border-bottom:0}
+.sc-conv.on{background:var(--panel-lighter);box-shadow:inset 2px 0 0 var(--cyan)}
+.sc-av{grid-row:span 2;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:.78rem;font-weight:600;background:#1a2236;color:var(--text)}
+.sc-conv b{font-size:.84rem;font-weight:600}
+.sc-conv p{grid-column:2/4;font-size:.76rem;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.sc-meta{display:flex;gap:6px;align-items:center}
+.sc-ch{font-family:var(--mono);font-size:.62rem;color:var(--dim);letter-spacing:.06em}
+.sc-st{font-size:.64rem;font-weight:600;padding:2px 7px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.sc-st.open{color:var(--amber)}.sc-st.as{color:var(--cyan)}.sc-st.res{color:var(--dim)}
+.sc-thread{display:flex;flex-direction:column;gap:10px;padding:12px;background:#070911;min-width:0}
+.sc-thread header{padding-bottom:10px;border-bottom:1px solid var(--edge)}
+.sc-thread header b{display:block;font-size:.88rem}
+.sc-thread header span{font-family:var(--mono);font-size:.68rem;color:var(--cyan)}
+.sc-thread .sc-msg{max-width:92%;font-size:.8rem}
+.sc-note{padding:8px 10px;border:1px dashed rgba(255,184,74,.55);border-radius:8px;background:rgba(255,184,74,.07);color:var(--amber);font-size:.78rem}
+
+/* 3 agent */
+.sc-goal{padding:12px 14px;border:1px solid var(--edge);border-radius:8px;background:var(--panel-lighter);margin-bottom:14px}
+.sc-goal span{color:var(--dim)}
+.sc-steps{list-style:none;display:grid;gap:8px}
+.sc-steps li{display:grid;grid-template-columns:22px 1fr auto;gap:12px;align-items:center;padding:11px 12px;border:1px solid var(--edge);border-radius:8px}
+.sc-steps li.is-run{border-color:rgba(92,240,255,.45);background:rgba(92,240,255,.06)}
+.sc-steps li.wait{color:var(--dim)}
+.sc-ico{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--cyan)}
+.sc-ico svg{width:12px;height:12px;fill:none;stroke:var(--cyan);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.sc-spin{width:18px;height:18px;border-radius:50%;border:2px solid rgba(92,240,255,.25);border-top-color:var(--cyan);animation:scSpin .9s linear infinite}
+.sc-ico.idle{border-color:var(--edge)}
+.sc-steps em{font-style:normal;font-family:var(--mono);font-size:.66rem;color:var(--dim);letter-spacing:.06em;text-transform:uppercase}
+.sc-steps li.is-run em{color:var(--cyan)}
+.sc-foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--edge);font-family:var(--mono);font-size:.72rem;color:var(--dim)}
+.sc-foot b{font-weight:500;color:var(--amber)}
+
+/* 4 flow */
+.sc-flow{display:flex;align-items:stretch;padding:18px 0 6px}
+.sc-node{flex:1 1 0;min-width:0;padding:12px 10px;border:1px solid var(--edge);border-radius:10px;background:var(--panel-lighter);display:flex;flex-direction:column;gap:8px}
+.sc-node.trig{border-color:rgba(92,240,255,.5);box-shadow:0 0 18px rgba(92,240,255,.12)}
+.sc-node svg{width:22px;height:22px;fill:none;stroke:var(--cyan);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.sc-node .sc-mono{font-size:.62rem;color:var(--cyan)}
+.sc-node:not(.trig) .sc-mono{color:var(--violet)}
+.sc-node b{font-size:.82rem;font-weight:600;line-height:1.3}
+.sc-link{flex:0 0 22px;position:relative;align-self:center;height:1px;background:linear-gradient(90deg,var(--cyan),var(--violet))}
+.sc-link::after{content:"";position:absolute;top:-2.5px;left:0;width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan);animation:scRun 1.6s linear infinite}
+.sc-flow-note{margin-top:16px;color:var(--dim);font-size:.82rem}
+
+/* 5 lead sync */
+.sc-sync{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center}
+.sc-card{border:1px solid var(--edge);border-radius:10px;background:var(--panel-lighter);padding:12px;min-width:0}
+.sc-card > .sc-mono{display:block;color:var(--cyan);margin-bottom:10px;text-transform:uppercase}
+.sc-field{display:block;margin-bottom:8px}
+.sc-field:last-child{margin-bottom:0}
+.sc-field small{display:block;font-size:.7rem;color:var(--dim)}
+.sc-field span{display:block;padding:6px 8px;border:1px solid var(--edge);border-radius:6px;background:var(--void);font-size:.8rem;overflow-wrap:anywhere}
+.sc-kv{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px dashed var(--edge);font-size:.8rem}
+.sc-kv:last-child{border-bottom:0}
+.sc-kv span{color:var(--dim)}
+.sc-arrow{display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--cyan)}
+.sc-arrow svg{width:40px;height:16px;fill:none;stroke:var(--cyan);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.sc-arrow .sc-mono{font-size:.64rem;color:var(--dim);white-space:nowrap}
+.sc-capi{display:flex;align-items:center;gap:10px;margin-top:16px;padding:10px 12px;border:1px solid rgba(92,240,255,.3);border-radius:8px;background:rgba(92,240,255,.05);font-size:.84rem}
+
+@media (max-width:900px){
+  .sc-panel{grid-template-columns:1fr;gap:28px;padding:28px 22px;align-items:start;min-height:860px}
+  .sc-stage{min-height:0}
+}
+@media (max-width:600px){
+  .sc-panel{padding:24px 16px;min-height:1015px}
+  .sc-mock{padding:14px 12px}
+  .sc-inbox{grid-template-columns:1fr}
+  .sc-list{border-right:0;border-bottom:1px solid var(--edge)}
+  .sc-flow{flex-direction:column}
+  .sc-node{flex:none}
+  .sc-link{flex:0 0 22px;align-self:auto;margin-left:22px;width:1px;height:22px;background:linear-gradient(180deg,var(--cyan),var(--violet))}
+  .sc-link::after{left:-2.5px;top:0;animation-name:scRunY}
+  .sc-sync{grid-template-columns:1fr}
+  .sc-arrow{flex-direction:row;justify-content:center}
+  .sc-arrow svg{transform:rotate(90deg)}
+}
+</style>
+<section id="showcase">
+  <div class="wrap">
+    <div class="sc-head">
+      <span class="label">SYS/01 · Showcase</span>
+      <h2>See what we build, working.</h2>
+      <p>Pick a product. Each screen below is a sample of what we set up for clients.</p>
+    </div>
+    <div class="sc-tabs" role="tablist" aria-label="Products">
+      <button class="sc-tab" type="button" role="tab" id="sct-1" aria-selected="true" aria-controls="scp-1" tabindex="0">WhatsApp bot</button>
+      <button class="sc-tab" type="button" role="tab" id="sct-2" aria-selected="false" aria-controls="scp-2" tabindex="-1">Team inbox</button>
+      <button class="sc-tab" type="button" role="tab" id="sct-3" aria-selected="false" aria-controls="scp-3" tabindex="-1">AI agent</button>
+      <button class="sc-tab" type="button" role="tab" id="sct-4" aria-selected="false" aria-controls="scp-4" tabindex="-1">Automation</button>
+      <button class="sc-tab" type="button" role="tab" id="sct-5" aria-selected="false" aria-controls="scp-5" tabindex="-1">Meta lead sync</button>
+    </div>
+    <div class="sc-stage">
+
+      <div class="sc-panel" role="tabpanel" id="scp-1" aria-labelledby="sct-1" tabindex="0">
+        <div class="sc-copy">
+          <h3>WhatsApp bots that close the loop</h3>
+          <p>Your customers get an answer the moment they message, at any hour. The bot books, takes payment and passes the chat to a person when it should.</p>
+          <ul><li>Instant replies, day and night</li><li>Bookings and payments inside the chat</li><li>Smooth handover to your team</li></ul>
+        </div>
+        <div class="sc-mock" aria-label="Sample WhatsApp booking chat">
+          <div class="sc-bar"><span>WhatsApp · Padel club</span><span class="sc-tag">SAMPLE</span></div>
+          <div class="sc-phone">
+            <header><i aria-hidden="true"></i><div><b>Club assistant</b><small>online</small></div></header>
+            <div class="sc-chat">
+              <div class="sc-msg me">Hi, can I book a padel court for 8 PM tomorrow?</div>
+              <div class="sc-msg bot">Court 2 is free tomorrow, 8:00 to 9:00 PM. Shall I book it for you?</div>
+              <div class="sc-msg me">Yes, book Court 2 please.</div>
+              <div class="sc-msg bot">Done. Pay here to lock it in:<br><span class="sc-pay">Pay securely &rarr;</span>
+                <div class="sc-ok"><b>Booking confirmed</b><span>Court 2 · Tomorrow · 8:00 PM</span></div>
+              </div>
+              <div class="sc-msg bot sc-typing" aria-label="Bot is typing"><span></span><span></span><span></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sc-panel" role="tabpanel" id="scp-2" aria-labelledby="sct-2" tabindex="0" hidden>
+        <div class="sc-copy">
+          <h3>One inbox for your whole team</h3>
+          <p>Every WhatsApp, Instagram and Messenger chat lands in one place. Assign each chat to the right teammate and see who replied and when.</p>
+          <ul><li>All channels in a single view</li><li>Assign chats to teammates</li><li>Reply history for every chat</li></ul>
+        </div>
+        <div class="sc-mock" aria-label="Sample team inbox">
+          <div class="sc-bar"><span>Inbox · All channels</span><span class="sc-tag">SAMPLE</span></div>
+          <div class="sc-inbox">
+            <div class="sc-list">
+              <div class="sc-conv"><span class="sc-av">A</span><b>Ayesha</b><span class="sc-meta"><span class="sc-ch">IG</span><span class="sc-st open">Open</span></span><p>Is the 7 PM slot still open?</p></div>
+              <div class="sc-conv on"><span class="sc-av">B</span><b>Bilal</b><span class="sc-meta"><span class="sc-ch">WA</span><span class="sc-st as">Assigned</span></span><p>Can I move my lesson to Thursdays?</p></div>
+              <div class="sc-conv"><span class="sc-av">S</span><b>Sana</b><span class="sc-meta"><span class="sc-ch">MSG</span><span class="sc-st res">Resolved</span></span><p>Thanks, the receipt came through.</p></div>
+              <div class="sc-conv"><span class="sc-av">O</span><b>Omar</b><span class="sc-meta"><span class="sc-ch">WA</span><span class="sc-st open">Open</span></span><p>Do you have anything this weekend?</p></div>
+            </div>
+            <div class="sc-thread">
+              <header><b>Bilal</b><span>Assigned to: Support</span></header>
+              <div class="sc-msg me">Can I move my lesson to Thursdays?</div>
+              <div class="sc-msg bot">Yes, Thursday at 6 PM is free. I have moved it for you.</div>
+              <div class="sc-note">Note: customer wants a weekly slot</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sc-panel" role="tabpanel" id="scp-3" aria-labelledby="sct-3" tabindex="0" hidden>
+        <div class="sc-copy">
+          <h3>AI agents that do the work</h3>
+          <p>Agents read your data, decide the next step and act across your tools. Every run leaves a clear log of what was done.</p>
+          <ul><li>Works with the data you already have</li><li>Acts across your apps and channels</li><li>Full log and human approval</li></ul>
+        </div>
+        <div class="sc-mock" aria-label="Sample AI agent run">
+          <div class="sc-bar"><span>agent.run</span><span class="sc-tag">SAMPLE</span></div>
+          <div class="sc-goal"><span>Goal:</span> follow up on unpaid invoices</div>
+          <ol class="sc-steps">
+            <li><span class="sc-ico"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2.3 2.3L9.5 3.6"/></svg></span><span>Read 12 open invoices</span><em>Done</em></li>
+            <li><span class="sc-ico"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2.3 2.3L9.5 3.6"/></svg></span><span>Drafted reminders</span><em>Done</em></li>
+            <li class="is-run"><span class="sc-spin" aria-hidden="true"></span><span>Sent on WhatsApp and email</span><em>Running</em></li>
+            <li class="wait"><span class="sc-ico idle" aria-hidden="true"></span><span>Logged replies in CRM</span><em>Queued</em></li>
+          </ol>
+          <div class="sc-foot"><span>Human approval: <b>on</b></span><span>Step 3 of 4</span></div>
+        </div>
+      </div>
+
+      <div class="sc-panel" role="tabpanel" id="scp-4" aria-labelledby="sct-4" tabindex="0" hidden>
+        <div class="sc-copy">
+          <h3>Workflows that run themselves</h3>
+          <p>Connect a trigger to the steps that should follow it. Each step runs on its own, across any of your tools.</p>
+          <ul><li>Starts from forms, messages or payments</li><li>Links your CRM, chat and email</li><li>No copy and paste between apps</li></ul>
+        </div>
+        <div class="sc-mock" aria-label="Sample automation workflow">
+          <div class="sc-bar"><span>workflow · new lead</span><span class="sc-tag">SAMPLE</span></div>
+          <div class="sc-flow">
+            <div class="sc-node trig"><svg viewBox="0 0 22 22" aria-hidden="true"><rect x="4" y="3" width="14" height="16" rx="2"/><path d="M7.5 8h7M7.5 11.5h7M7.5 15h4"/></svg><span class="sc-mono">TRIGGER</span><b>New lead form</b></div>
+            <span class="sc-link" aria-hidden="true"></span>
+            <div class="sc-node"><svg viewBox="0 0 22 22" aria-hidden="true"><ellipse cx="11" cy="5.5" rx="7" ry="2.5"/><path d="M4 5.5v11c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-11M4 11c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg><span class="sc-mono">ACTION</span><b>Add to CRM</b></div>
+            <span class="sc-link" aria-hidden="true"></span>
+            <div class="sc-node"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M4 4h14a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 18 15h-7l-4.5 4v-4H4a1.5 1.5 0 0 1-1.5-1.5v-8A1.5 1.5 0 0 1 4 4z"/></svg><span class="sc-mono">ACTION</span><b>Send WhatsApp welcome</b></div>
+            <span class="sc-link" aria-hidden="true"></span>
+            <div class="sc-node"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M6 9a5 5 0 0 1 10 0v4l2 3H4l2-3z"/><path d="M9 19a2 2 0 0 0 4 0"/></svg><span class="sc-mono">ACTION</span><b>Notify sales team</b></div>
+          </div>
+          <p class="sc-flow-note sc-mono">1 trigger · 3 actions · runs on every new lead</p>
+        </div>
+      </div>
+
+      <div class="sc-panel" role="tabpanel" id="scp-5" aria-labelledby="sct-5" tabindex="0" hidden>
+        <div class="sc-copy">
+          <h3>Meta leads in your CRM in seconds</h3>
+          <p>Lead ads, Conversions API and WhatsApp are connected directly, as a Meta tech provider. New leads reach your sales team while they are still interested.</p>
+          <ul><li>Lead ads straight into your CRM</li><li>Server-side events to Conversions API</li><li>WhatsApp follow-up from the same record</li></ul>
+        </div>
+        <div class="sc-mock" aria-label="Sample Meta lead sync">
+          <div class="sc-bar"><span>lead sync · live</span><span class="sc-tag">SAMPLE</span></div>
+          <div class="sc-sync">
+            <div class="sc-card">
+              <span class="sc-mono">Lead ad form</span>
+              <div class="sc-field"><small>Name</small><span>Sample lead</span></div>
+              <div class="sc-field"><small>Phone</small><span>+92 3xx xxxxxxx</span></div>
+            </div>
+            <div class="sc-arrow"><svg viewBox="0 0 40 16" aria-hidden="true"><path d="M2 8h34M30 2l6 6-6 6"/></svg><span class="sc-mono">synced 2s ago</span></div>
+            <div class="sc-card">
+              <span class="sc-mono">CRM · New contact</span>
+              <div class="sc-kv"><span>Stage</span><b>New</b></div>
+              <div class="sc-kv"><span>Owner</span><b>Sales</b></div>
+              <div class="sc-kv"><span>Source</span><b>Meta lead ad</b></div>
+            </div>
+          </div>
+          <div class="sc-capi"><span class="sc-ico"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2.3 2.3L9.5 3.6"/></svg></span>Event sent to Conversions API</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+.rows{border-top:1px solid var(--edge)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.head h2{font-size:clamp(2rem,4.4vw,3.3rem);max-width:15em;margin-top:12px}
+.head p{color:var(--dim);max-width:26em}
+.row{position:relative;display:grid;grid-template-columns:1fr 1.2fr 11rem;gap:28px;align-items:center;padding:28px 16px 28px 20px;border-bottom:1px solid var(--edge);transition:background .2s}
+.row::before{content:"";position:absolute;left:0;top:-1px;bottom:-1px;width:2px;background:var(--cyan);box-shadow:0 0 12px var(--cyan);opacity:0;transition:opacity .2s}
+.row:hover{background:rgba(10,13,22,.7)}
+.row:hover::before{opacity:1}
+.row h3{display:flex;align-items:center;gap:14px;font-size:clamp(1.4rem,2.5vw,1.9rem);font-weight:600}
+.row h3 svg{width:28px;height:28px;flex:none;fill:none;stroke:var(--cyan);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.row:hover h3 span{background:var(--holo);-webkit-background-clip:text;background-clip:text;color:transparent}
+.row p{color:var(--dim)}
+.row .label{white-space:nowrap;color:var(--cyan)}
+@media (max-width:820px){.row{grid-template-columns:1fr;gap:8px;padding-left:16px}}
+</style>
+<section id="services">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="label">SYS/02 · Services</span><h2>What we build and run.</h2></div>
+      <p>Each one replaces manual work with a system that runs around the clock and reports what it did.</p>
+    </div>
+    <div class="rows">
+      <div class="row"><h3><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="7" y="7" width="14" height="14" rx="2"/><circle cx="14" cy="14" r="2.5"/><path d="M11 7V3M17 7V3M11 25v-4M17 25v-4M7 11H3M7 17H3M25 11h-4M25 17h-4"/></svg><span>AI automations</span></h3><p>AI agents and workflows for leads, customer support, scheduling, reporting and follow-ups. They work inside the tools your team already uses.</p><span class="label">Agents · Workflows</span></div>
+      <div class="row"><h3><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="5" y="9" width="18" height="14" rx="4"/><path d="M14 9V6"/><circle cx="14" cy="4.5" r="1.5"/><path d="M10.5 15v2M17.5 15v2M3 14v4M25 14v4"/></svg><span>AI agents</span></h3><p>Chat and voice agents that answer customers, qualify leads and complete tasks across your systems.</p><span class="label">Agents · Voice</span></div>
+      <div class="row"><h3><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 5h18a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-9l-6 5v-5H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><circle cx="9.5" cy="12.5" r="1"/><circle cx="14" cy="12.5" r="1"/><circle cx="18.5" cy="12.5" r="1"/></svg><span>WhatsApp bots</span></h3><p>Bots on the WhatsApp Business Platform for bookings, orders, payments, reminders and support.</p><span class="label">WhatsApp · Bots</span></div>
+      <div class="row"><h3><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 16L6 5h16l3 11v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M3 16h6l1.5 3h7l1.5-3h6"/></svg><span>Team inbox</span></h3><p>A shared inbox for WhatsApp, Instagram and Messenger with assignment, notes and reply tracking.</p><span class="label">Inbox · Teams</span></div>
+      <div class="row"><h3><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M10 3v6M18 3v6"/><path d="M7 9h14v5a7 7 0 0 1-14 0z"/><path d="M14 21v4"/></svg><span>Meta integrations</span></h3><p>Lead ads, Conversions API, catalogues and messaging, connected directly to your CRM and website.</p><span class="label">Meta · API</span></div>
+      <div class="row"><h3><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 24h22"/><path d="M4 19l6-6 5 4 9-10"/><path d="M18 7h6v6"/></svg><span>Performance marketing</span></h3><p>Campaigns built on clean tracking. We set up server-side events and dashboards so you can see which spend brings revenue.</p><span class="label">Ads · Tracking</span></div>
+      <div class="row"><h3><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="6" cy="8" r="3"/><circle cx="22" cy="8" r="3"/><circle cx="14" cy="21" r="3"/><path d="M9 8h10M7.6 10.6l4.8 8M20.4 10.6l-4.8 8"/></svg><span>Integrations</span></h3><p>WhatsApp, Instagram, Messenger, CRMs, payment gateways, accounting and payroll, connected and syncing in real time.</p><span class="label">APIs · Sync</span></div>
+      <div class="row"><h3><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M9 7l-6 7 6 7M19 7l6 7-6 7M16 5l-4 18"/></svg><span>Custom software</span></h3><p>Booking systems, portals, CRMs and internal tools designed around how your business works, on web and mobile.</p><span class="label">Web · Apps</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.meta{background:var(--panel);border-top:1px solid var(--edge);border-bottom:1px solid var(--edge);overflow:hidden}
+.meta::before{content:"";position:absolute;width:780px;height:780px;right:-260px;top:-320px;background:radial-gradient(circle,rgba(139,108,255,.2),transparent 65%);pointer-events:none}
+.meta .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:start}
+.meta .label{color:var(--cyan)}
+.meta h2{font-size:clamp(2.1rem,4.8vw,3.7rem);margin:14px 0 18px}
+.meta p{color:var(--dim);max-width:30em}
+.meta ul{list-style:none;border-top:1px solid var(--edge)}
+.meta li{position:relative;padding:18px 0 18px 24px;border-bottom:1px solid var(--edge);display:grid;gap:2px}
+.meta li::before{content:"";position:absolute;left:0;top:28px;width:7px;height:7px;background:var(--cyan);box-shadow:0 0 10px rgba(92,240,255,.7)}
+.meta li b{font-family:var(--display);font-size:1.2rem;font-weight:600}
+.meta li span{color:var(--dim);font-size:.95rem}
+@media (max-width:820px){.meta .wrap{grid-template-columns:1fr;gap:34px}}
+</style>
+<section class="meta" id="meta">
+  <div class="wrap">
+    <div>
+      <span class="label">SYS/03 · Meta tech provider</span>
+      <h2>One of the few Meta tech providers in Pakistan.</h2>
+      <p>We build directly on Meta's business platforms. Your customer conversations and ad data flow straight into the systems you run on.</p>
+    </div>
+    <ul>
+      <li><b>WhatsApp Business Platform</b><span>Onboarding, chatbots, broadcasts and payments in chat</span></li>
+      <li><b>Instagram and Messenger</b><span>Automated replies for sales and support</span></li>
+      <li><b>Conversions API</b><span>Server-side tracking that improves ad results</span></li>
+      <li><b>Lead ads to CRM</b><span>New leads reach your sales team in seconds</span></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.sectors{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--edge);border-left:1px solid var(--edge)}
+.sectors > div{position:relative;padding:26px 22px 30px;border-right:1px solid var(--edge);border-bottom:1px solid var(--edge);transition:background .2s}
+.sectors > div::after{content:"";position:absolute;top:8px;right:8px;width:12px;height:12px;border-top:1.5px solid var(--cyan);border-right:1.5px solid var(--cyan);opacity:0;transition:opacity .2s}
+.sectors > div:hover{background:var(--panel)}
+.sectors > div:hover::after{opacity:1}
+.sectors h3{font-size:1.3rem;font-weight:600;margin-bottom:8px}
+.sectors p{font-size:.93rem;color:var(--dim)}
+.sectors .more{border:1px solid transparent;background:linear-gradient(var(--void),var(--void)) padding-box,var(--holo) border-box}
+.sectors .more:hover{background:linear-gradient(var(--panel),var(--panel)) padding-box,var(--holo) border-box}
+.sectors .more a{color:var(--cyan);text-underline-offset:3px}
+@media (max-width:900px){.sectors{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:440px){.sectors{grid-template-columns:1fr}}
+</style>
+<section id="sectors">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="label">SYS/04 · Sectors</span><h2>Sectors we know from the inside.</h2></div>
+      <p>We build for clients around the world, with most of our work in these seven areas.</p>
+    </div>
+    <div class="sectors">
+      <div><h3>Sports</h3><p>Court and club bookings, memberships, academies and leagues.</p></div>
+      <div><h3>Entertainment</h3><p>Ticketing, events, promotions and audience engagement.</p></div>
+      <div><h3>Education</h3><p>Admissions, fee collection, portals and parent communication.</p></div>
+      <div><h3>Accounting</h3><p>Invoicing, reconciliation and financial reporting on autopilot.</p></div>
+      <div><h3>Payroll</h3><p>Attendance, salary runs and payslips without spreadsheets.</p></div>
+      <div><h3>CRMs</h3><p>Pipelines, lead routing and customer portals your team will use.</p></div>
+      <div><h3>Meta integrations</h3><p>WhatsApp, Instagram, Messenger and ads, tied into your stack.</p></div>
+      <div class="more"><h3>Something else?</h3><p>Tell us what slows you down. <a href="#contact">We'll scope it with you.</a></p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.demo .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.demo .label{color:var(--cyan)}
+.demo h2{font-size:clamp(2rem,4.4vw,3.3rem);margin:14px 0 16px}
+.demo p{color:var(--dim);max-width:30em}
+.court{position:relative;border:1px solid var(--edge);border-radius:12px;padding:22px;background:rgba(10,13,22,.85);box-shadow:0 0 0 1px rgba(92,240,255,.05),0 30px 70px rgba(0,0,0,.5)}
+.court::before{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:1px;background:var(--holo);border-radius:12px 12px 0 0}
+.court header{display:flex;justify-content:space-between;gap:10px;margin-bottom:16px;font-weight:600;flex-wrap:wrap}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font-family:var(--mono);font-size:.78rem;font-variant-numeric:tabular-nums}
+.slots span{padding:12px 0;text-align:center;border:1px solid var(--edge);border-radius:6px;color:var(--text)}
+.slots .taken{color:#5d6680;background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(138,148,173,.12) 6px 7px)}
+.slots .picked{background:var(--holo);color:#04050a;border-color:transparent;font-weight:500;box-shadow:0 0 22px rgba(92,240,255,.3)}
+.court footer{margin-top:16px;padding-top:14px;border-top:1px solid var(--edge);font-size:.9rem;color:var(--dim)}
+@media (max-width:820px){.demo .wrap{grid-template-columns:1fr;gap:34px}}
+</style>
+<section class="demo" id="demo">
+  <div class="wrap">
+    <div>
+      <span class="label">SYS/05 · Live demo · Open for testing</span>
+      <h2>Padel club booking system</h2>
+      <p>Players see open courts and book in a few taps. Club managers get one clear view of every court and every booking. It is live now, so try it and tell us what you think.</p>
+      <div class="cta">
+        <a class="btn holo" href="https://booking.tstech.online" target="_blank" rel="noopener">Open booking.tstech.online</a>
+        <a class="btn" href="#contact">Get it for your club</a>
+      </div>
+    </div>
+    <div class="court" aria-label="Sample booking screen">
+      <header><span>Court 2 · Tomorrow</span><span class="label">Sample screen</span></header>
+      <div class="slots">
+        <span class="taken">4 PM</span><span>5 PM</span><span class="taken">6 PM</span><span>7 PM</span>
+        <span class="picked">8 PM</span><span>9 PM</span><span class="taken">10 PM</span><span>11 PM</span>
+      </div>
+      <footer>8:00 PM selected. Confirmation goes out on WhatsApp.</footer>
+    </div>
+  </div>
+</section>
+
+<style>
+.steps{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;counter-reset:s;padding-top:4px}
+.steps::before{content:"";position:absolute;left:22px;right:0;top:26px;height:1px;background:linear-gradient(90deg,var(--cyan),var(--violet) 70%,transparent)}
+.steps > div{position:relative}
+.steps > div::before{counter-increment:s;content:"0" counter(s);position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--void);border:1px solid var(--cyan);color:var(--cyan);font-family:var(--mono);font-size:.8rem;margin-bottom:18px;box-shadow:0 0 16px rgba(92,240,255,.35),inset 0 0 10px rgba(92,240,255,.15)}
+.steps h3{font-size:1.35rem;font-weight:600;margin-bottom:6px}
+.steps p{color:var(--dim);font-size:.95rem}
+@media (max-width:820px){
+  .steps{grid-template-columns:1fr;gap:30px}
+  .steps::before{left:22px;right:auto;top:8px;bottom:8px;width:1px;height:auto;background:linear-gradient(180deg,var(--cyan),var(--violet) 80%,transparent)}
+  .steps > div{padding-left:66px;min-height:44px}
+  .steps > div::before{position:absolute;left:0;top:0;margin:0}
+}
+</style>
+<section id="process" style="padding-top:24px">
+  <div class="wrap">
+    <div class="head"><div><span class="label">SYS/06 · Process</span><h2>How a project runs.</h2></div></div>
+    <div class="steps">
+      <div><h3>Discover</h3><p>We map your workflows and find where time and money leak.</p></div>
+      <div><h3>Design</h3><p>You get a clear plan, a clickable prototype and a fixed scope.</p></div>
+      <div><h3>Build</h3><p>You see a working demo every week until it is done.</p></div>
+      <div><h3>Launch</h3><p>We go live, train your team and stay on for support.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact{padding:110px 0;border-top:1px solid var(--edge);overflow:hidden}
+.contact::before{content:"";position:absolute;left:50%;bottom:-300px;width:900px;height:600px;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(92,240,255,.12),rgba(139,108,255,.08) 40%,transparent 70%);pointer-events:none}
+.contact .label{color:var(--cyan)}
+.contact h2{font-size:clamp(2.4rem,6.5vw,5rem);max-width:11em;margin-top:14px}
+.contact p{color:var(--dim);margin:20px 0 30px;max-width:30em}
+.contact .mail{display:inline-block;font-family:var(--display);font-weight:700;font-size:clamp(1.4rem,3.6vw,2.4rem);background:var(--holo);-webkit-background-clip:text;background-clip:text;color:transparent;text-decoration:underline;text-decoration-color:var(--cyan);text-decoration-thickness:2px;text-underline-offset:8px;overflow-wrap:anywhere}
+footer.site{border-top:1px solid var(--edge);color:var(--dim);padding:24px 0;font-size:.88rem;background:var(--void)}
+footer.site .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+</style>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <span class="label">SYS/07 · Contact</span>
+    <h2>Tell us what is slowing you down.</h2>
+    <p>Write to us about your business. We reply within one working day with ideas you can use.</p>
+    <a class="mail" href="mailto:hello@tstech.online?subject=Project%20enquiry">hello@tstech.online</a>
+  </div>
+</section>
+<footer class="site">
+  <div class="wrap"><span>© <span id="yr">2026</span> TS Tech</span><span>Built in Pakistan. Working worldwide.</span></div>
+</footer>
+
+<script>
+(function () {
+  var reduce = false;
+  try { reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) {}
+
+  try { document.getElementById('yr').textContent = new Date().getFullYear(); } catch (e) {}
+
+  /* run log cycling */
+  try {
+    var items = document.querySelectorAll('#run li'), i = 0;
+    if (items.length && !reduce) {
+      items[0].classList.add('live');
+      setInterval(function () {
+        items[i].classList.remove('live');
+        i = (i + 1) % items.length;
+        items[i].classList.add('live');
+      }, 1500);
+    }
+  } catch (e) {}
+
+  /* robot eyes follow pointer */
+  try {
+    var svg = document.getElementById('robot'), eyes = document.getElementById('eyes');
+    if (svg && eyes && !reduce) {
+      var tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
+      var step = function () {
+        cx += (tx - cx) * 0.18; cy += (ty - cy) * 0.18;
+        eyes.setAttribute('transform', 'translate(' + cx.toFixed(2) + ' ' + cy.toFixed(2) + ')');
+        raf = (Math.abs(tx - cx) > 0.05 || Math.abs(ty - cy) > 0.05) ? requestAnimationFrame(step) : 0;
+      };
+      window.addEventListener('pointermove', function (ev) {
+        var r = svg.getBoundingClientRect();
+        if (!r.width) return;
+        var ex = r.left + r.width * 0.5, ey = r.top + r.height * (165 / 420);
+        var dx = ev.clientX - ex, dy = ev.clientY - ey, d = Math.sqrt(dx * dx + dy * dy) || 1;
+        var k = Math.min(1, d / 300);
+        tx = (dx / d) * 12 * k; ty = (dy / d) * 6 * k;
+        if (!raf) raf = requestAnimationFrame(step);
+      }, { passive: true });
+    }
+  } catch (e) {}
+
+  /* showcase tabs */
+  try {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('#showcase [role="tab"]'));
+    var select = function (t, focus) {
+      tabs.forEach(function (b) {
+        var on = b === t, p = document.getElementById(b.getAttribute('aria-controls'));
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+        b.tabIndex = on ? 0 : -1;
+        if (p) p.hidden = !on;
+      });
+      if (focus) { t.focus(); try { t.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) {} }
+    };
+    tabs.forEach(function (b, n) {
+      b.addEventListener('click', function () { select(b, false); });
+      b.addEventListener('keydown', function (ev) {
+        var k = ev.key, j = -1;
+        if (k === 'ArrowRight') j = (n + 1) % tabs.length;
+        else if (k === 'ArrowLeft') j = (n - 1 + tabs.length) % tabs.length;
+        else if (k === 'Home') j = 0;
+        else if (k === 'End') j = tabs.length - 1;
+        if (j < 0) return;
+        ev.preventDefault();
+        select(tabs[j], true);
+      });
+    });
+  } catch (e) {}
+
+  /* background particle network */
+  try {
+    var cv = document.getElementById('bg'), ctx = cv && cv.getContext && cv.getContext('2d');
+    if (!ctx) return;
+    var W = 0, H = 0, pts = [], running = false, id = 0;
+    var LINK = 150;
+    var build = function () {
+      var n = window.innerWidth < 700 ? 35 : 70;
+      pts = [];
+      for (var k = 0; k < n; k++) pts.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .22, vy: (Math.random() - .5) * .22 });
+    };
+    var size = function () {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth; H = window.innerHeight;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    var draw = function () {
+      ctx.clearRect(0, 0, W, H);
+      for (var a = 0; a < pts.length; a++) {
+        var p = pts[a];
+        for (var b = a + 1; b < pts.length; b++) {
+          var q = pts[b], dx = p.x - q.x, dy = p.y - q.y, d2 = dx * dx + dy * dy;
+          if (d2 < LINK * LINK) {
+            ctx.strokeStyle = 'rgba(92,240,255,' + (0.5 * (1 - Math.sqrt(d2) / LINK)).toFixed(3) + ')';
+            ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+          }
+        }
+      }
+      ctx.fillStyle = 'rgba(140,245,255,.85)';
+      for (var c = 0; c < pts.length; c++) { ctx.beginPath(); ctx.arc(pts[c].x, pts[c].y, 1.7, 0, 6.2832); ctx.fill(); }
+    };
+    var move = function () {
+      for (var a = 0; a < pts.length; a++) {
+        var p = pts[a]; p.x += p.vx; p.y += p.vy;
+        if (p.x < -20) p.x = W + 20; else if (p.x > W + 20) p.x = -20;
+        if (p.y < -20) p.y = H + 20; else if (p.y > H + 20) p.y = -20;
+      }
+    };
+    var loop = function () { if (!running) return; move(); draw(); id = requestAnimationFrame(loop); };
+    var start = function () { if (reduce || running) return; running = true; id = requestAnimationFrame(loop); };
+    var stop = function () { running = false; cancelAnimationFrame(id); };
+    size(); build(); draw(); start();
+    var rt = 0;
+    window.addEventListener('resize', function () {
+      clearTimeout(rt);
+      rt = setTimeout(function () { var oldW = W; size(); if ((oldW < 700) !== (W < 700) || !pts.length) build(); draw(); }, 150);
+    });
+    document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else start(); });
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
