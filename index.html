@@ -54,7 +54,7 @@ nav .btn{padding:8px 15px;font-size:.88rem}
       <span>ts<em>tech</em></span>
     </a>
     <div class="links">
-      <a href="#showcase">Showcase</a><a href="#services">Services</a><a href="#meta">Meta</a><a href="#sectors">Sectors</a><a href="#demo">Demo</a><a href="#process">Process</a>
+      <a href="#showcase">Showcase</a><a href="#services">Services</a><a href="#meta">Meta</a><a href="#sectors">Sectors</a><a href="#clients">Clients</a><a href="#demo">Demo</a><a href="#process">Process</a>
     </div>
     <a class="btn holo" href="#contact">Start a project</a>
   </div>
@@ -561,6 +561,33 @@ nav .btn{padding:8px 15px;font-size:.88rem}
 </section>
 
 <style>
+.clients{padding:72px 0 24px}
+.clients .head p{color:var(--dim);max-width:30em}
+.cl-grid{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--edge);border-left:1px solid var(--edge)}
+.cl-grid div{display:flex;flex-direction:column;justify-content:center;gap:6px;min-height:128px;padding:22px 20px;border-right:1px solid var(--edge);border-bottom:1px solid var(--edge);transition:background .2s}
+.cl-grid div:hover{background:var(--panel)}
+.cl-grid b{font-family:var(--display);font-weight:700;font-size:1.3rem;letter-spacing:-.01em;line-height:1.15}
+.cl-grid span{font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan)}
+@media (max-width:1000px){.cl-grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:600px){.cl-grid{grid-template-columns:repeat(2,1fr)}.cl-grid div{min-height:104px;padding:18px 14px}.cl-grid b{font-size:1.1rem}}
+</style>
+<section class="clients" id="clients">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="label">SYS/05 · Clients</span><h2>Companies we work with.</h2></div>
+      <p>Products and systems we have built for our clients and partners.</p>
+    </div>
+    <div class="cl-grid">
+      <div><b>TriStar Education</b><span>Education</span></div>
+      <div><b>Cellpark Pakistan</b><span>Group company</span></div>
+      <div><b>Cellpark Tissues</b><span>Group company</span></div>
+      <div><b>Rex Solar</b><span>Client</span></div>
+      <div><b>Image</b><span>Partner</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
 .demo .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
 .demo .label{color:var(--cyan)}
 .demo h2{font-size:clamp(2rem,4.4vw,3.3rem);margin:14px 0 16px}
@@ -578,7 +605,7 @@ nav .btn{padding:8px 15px;font-size:.88rem}
 <section class="demo" id="demo">
   <div class="wrap">
     <div>
-      <span class="label">SYS/05 · Live demo · Open for testing</span>
+      <span class="label">SYS/06 · Live demo · Open for testing</span>
       <h2>Bandeja, our padel club booking system</h2>
       <p>Players see open courts and book in a few taps. Club managers get one clear view of every court and every booking. It is live now, so try it and tell us what you think.</p>
       <div class="cta">
@@ -613,7 +640,7 @@ nav .btn{padding:8px 15px;font-size:.88rem}
 </style>
 <section id="process" style="padding-top:24px">
   <div class="wrap">
-    <div class="head"><div><span class="label">SYS/06 · Process</span><h2>How a project runs.</h2></div></div>
+    <div class="head"><div><span class="label">SYS/07 · Process</span><h2>How a project runs.</h2></div></div>
     <div class="steps">
       <div><h3>Discover</h3><p>We map your workflows and find where time and money leak.</p></div>
       <div><h3>Design</h3><p>You get a clear plan, a clickable prototype and a fixed scope.</p></div>
@@ -635,7 +662,7 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:
 </style>
 <section class="contact" id="contact">
   <div class="wrap">
-    <span class="label">SYS/07 · Contact</span>
+    <span class="label">SYS/08 · Contact</span>
     <h2>Tell us what is slowing you down.</h2>
     <p>Write to us about your business. We reply within one working day with ideas you can use.</p>
     <a class="mail" href="mailto:hello@tstech.online?subject=Project%20enquiry">hello@tstech.online</a>
