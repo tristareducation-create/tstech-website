@@ -73,6 +73,10 @@ nav .btn{padding:8px 15px;font-size:.88rem}
 .hero h1 span{background:var(--holo);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 40px rgba(92,240,255,.18)}
 .hero p{font-size:1.13rem;color:var(--dim);max-width:33em}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.creds{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.cred{display:inline-flex;align-items:center;gap:10px;padding:8px 14px 8px 10px;border-radius:999px;border:1px solid transparent;background:linear-gradient(#0a1024,#0a1024) padding-box,var(--holo) border-box;font-size:.86rem;font-weight:600;line-height:1.2}
+.cred svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--cyan);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cred small{display:block;font-family:var(--mono);font-weight:400;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
 .stage{position:relative;min-width:0}
 .bot{position:relative;max-width:440px;margin:0 auto}
 .bot::before{content:"";position:absolute;inset:-6% -10% 10%;z-index:-1;background:radial-gradient(circle at 50% 38%,rgba(92,240,255,.22),transparent 55%),radial-gradient(circle at 62% 55%,rgba(139,108,255,.22),transparent 60%);filter:blur(10px)}
@@ -103,6 +107,10 @@ nav .btn{padding:8px 15px;font-size:.88rem}
 <header class="hero" id="top">
   <div class="wrap">
     <div>
+      <div class="creds">
+        <span class="cred"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span>Meta Tech Provider<small>WhatsApp · Instagram · Messenger</small></span></span>
+        <span class="cred"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M9 13.5L7.5 21l4.500-2.500L16.500 21 15 13.500"/></svg><span>PSEB registered<small>Pakistan Software Export Board</small></span></span>
+      </div>
       <span class="label">IT firm · Built in Pakistan · Working worldwide</span>
       <h1>We wire your business together, then let it <span>run itself.</span></h1>
       <p>TS Tech builds AI automations, Meta integrations, performance marketing systems and custom software. Your tools talk to each other, and the repetitive work gets done without anyone touching it.</p>
@@ -195,6 +203,25 @@ nav .btn{padding:8px 15px;font-size:.88rem}
 </style>
 <div class="chips" aria-label="Capabilities">
   <div class="wrap"><span>AI AUTOMATION</span><span>META TECH PROVIDER</span><span>PERFORMANCE MARKETING</span><span>INTEGRATIONS</span><span>CUSTOM SOFTWARE</span></div>
+</div>
+<style>
+.plat{padding:34px 0 6px}
+.plat .wrap{display:flex;align-items:center;gap:18px 34px;flex-wrap:wrap}
+.plat .label{flex:none}
+.plat ul{list-style:none;display:flex;flex-wrap:wrap;gap:10px;flex:1;min-width:0}
+.plat li{display:flex;flex-direction:column;gap:2px;padding:12px 18px;border:1px solid var(--edge);border-radius:10px;background:rgba(10,13,22,.7)}
+.plat b{font-family:var(--display);font-size:1.12rem;font-weight:700;line-height:1.2}
+.plat small{font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+</style>
+<div class="plat" id="platforms">
+  <div class="wrap">
+    <span class="label">Platforms we work on</span>
+    <ul>
+      <li><b>Meta</b><small>Ads · WhatsApp · Instagram</small></li>
+      <li><b>Google Ads</b><small>Search · YouTube · Display</small></li>
+      <li><b>LinkedIn</b><small>B2B campaigns</small></li>
+    </ul>
+  </div>
 </div>
 
 <style>
